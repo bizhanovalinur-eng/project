@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="920" fill="#f8fafc"/>
+<style>text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:30px;font-weight:bold}.lane{font-size:21px;font-weight:bold;fill:#334155}.task{fill:#fff;stroke:#2563eb;stroke-width:2.5}.data{fill:#ecfdf5;stroke:#16834a;stroke-width:2.5}.gateway{fill:#fff7d6;stroke:#c28a00;stroke-width:2.5}.event{fill:#dcfce7;stroke:#16834a;stroke-width:3}.label{font-size:17px;text-anchor:middle}.small{font-size:15px;fill:#475569}.flow{fill:none;stroke:#475569;stroke-width:2.5;marker-end:url(#arrow)}</style>
+<text x="800" y="48" class="title" text-anchor="middle">BPMN · Создание и проверка CS2 CFG</text>
+<!-- lanes -->
+<rect x="35" y="75" width="1530" height="190" rx="12" fill="#eef2ff" stroke="#94a3b8"/><rect x="35" y="280" width="1530" height="265" rx="12" fill="#f1f5f9" stroke="#94a3b8"/><rect x="35" y="560" width="1530" height="320" rx="12" fill="#eff6ff" stroke="#94a3b8"/>
+<text x="58" y="110" class="lane">Пользователь</text><text x="58" y="315" class="lane">Приложение</text><text x="58" y="595" class="lane">Проверка и сохранение CFG</text>
+<!-- first lane -->
+<circle cx="115" cy="180" r="30" class="event"/><text x="115" y="230" class="small" text-anchor="middle">Старт</text>
+<rect x="190" y="140" width="220" height="80" rx="14" class="task"/><text x="300" y="172" class="label"><tspan x="300">Создать или</tspan><tspan x="300" dy="23">выбрать профиль</tspan></text>
+<rect x="485" y="140" width="210" height="80" rx="14" class="data"/><text x="590" y="172" class="label"><tspan x="590">Загрузить профиль</tspan><tspan x="590" dy="23">из PostgreSQL</tspan></text>
+<polygon points="805,140 850,180 805,220 760,180" class="gateway"/><text x="805" y="250" class="small" text-anchor="middle">Действие</text>
+<path d="M145 180 H190 M410 180 H485 M695 180 H760" class="flow"/>
+<!-- edit path -->
+<rect x="900" y="305" width="210" height="76" rx="14" class="task"/><text x="1005" y="335" class="label"><tspan x="1005">Ввести бинд</tspan><tspan x="1005" dy="23">или команду</tspan></text>
+<rect x="1185" y="305" width="210" height="76" rx="14" class="task"/><text x="1290" y="335" class="label"><tspan x="1290">Проверить формат</tspan><tspan x="1290" dy="23">данных</tspan></text>
+<polygon points="1050,430 1095,470 1050,510 1005,470" class="gateway"/><text x="1050" y="530" class="small" text-anchor="middle">Корректно?</text>
+<rect x="1190" y="430" width="220" height="76" rx="14" class="data"/><text x="1300" y="460" class="label"><tspan x="1300">Сохранить профиль</tspan><tspan x="1300" dy="23">в PostgreSQL</tspan></text>
+<rect x="780" y="430" width="190" height="76" rx="14" class="task"/><text x="875" y="460" class="label"><tspan x="875">Показать</tspan><tspan x="875" dy="23">ошибку</tspan></text>
+<path d="M850 180 H870 V343 H900 M1110 343 H1185 M1290 381 V405 H1050 V430 M1095 470 H1190 M1005 470 H970" class="flow"/>
+<text x="1118" y="458" class="small">Да</text><text x="982" y="458" class="small">Нет</text>
+<path d="M1300 430 V395 H1450 V180 H850 M780 468 H735 V180 H850" class="flow"/>
+<!-- cfg path -->
+<rect x="190" y="650" width="210" height="78" rx="14" class="task"/><text x="295" y="680" class="label"><tspan x="295">Сформировать</tspan><tspan x="295" dy="23">текст .cfg</tspan></text>
+<rect x="475" y="650" width="220" height="78" rx="14" class="task"/><text x="585" y="680" class="label"><tspan x="585">Проверить команды</tspan><tspan x="585" dy="23">и обязательные строки</tspan></text>
+<polygon points="810,650 855,689 810,728 765,689" class="gateway"/><text x="810" y="755" class="small" text-anchor="middle">Ошибок нет?</text>
+<rect x="920" y="610" width="210" height="76" rx="14" class="task"/><text x="1025" y="640" class="label"><tspan x="1025">Показать замечания</tspan><tspan x="1025" dy="23">и спросить о сохранении</tspan></text>
+<polygon points="1190,615 1235,653 1190,691 1145,653" class="gateway"/><text x="1190" y="716" class="small" text-anchor="middle">Продолжить?</text>
+<rect x="1330" y="650" width="190" height="78" rx="14" class="data"/><text x="1425" y="680" class="label"><tspan x="1425">Записать .cfg</tspan><tspan x="1425" dy="23">в exports/</tspan></text>
+<circle cx="1540" cy="689" r="22" fill="#fff" stroke="#16834a" stroke-width="5"/><circle cx="1540" cy="689" r="17" fill="none" stroke="#16834a" stroke-width="2"/><text x="1540" y="740" class="small" text-anchor="middle">Готово</text>
+<path d="M805 220 V580 H295 V650 M400 689 H475 M695 689 H765 M855 689 H1330 M855 689 H890 V648 H920 M1130 648 H1145 M1235 653 H1330 M1520 689 H1518" class="flow"/>
+<text x="875" y="676" class="small">Нет</text><text x="1265" y="675" class="small">Да</text>
+<path d="M1145 653 H1080 V820 H850 V220" class="flow"/><text x="1100" y="808" class="small">Нет — вернуться в меню</text>
+</svg>
